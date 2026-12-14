@@ -1,0 +1,530 @@
+{
+  "dag_node": "B3",
+  "frozen_at_utc": "2026-12-11T17:52:41Z",
+  "freeze_rule": "No provider calls logged after frozen_at_utc are claimed in any submission or writeup.",
+  "snapshot_file": "memory_b3_frozen.db",
+  "snapshot_sha256": "be6e0fe1e30afcbb5a353a6ff9c5c6003f1b4570d5e5802256e84bd52d330b63",
+  "total_provider_calls_rows": 256,
+  "max_provider_call_id": 256,
+  "spend_estimation_basis": "ESTIMATED using blended public list rates (no billing invoice API): OpenRouter blended $5.00 / 1M tokens (all models combined); Firecrawl v2 search/scrape $0.005 / OK call (Alexandria discovery $0.00 free per docs.firecrawl.dev/features/alexandria); Tavily $0.008 / OK call (non-partner); local_fleet & local_splash $0 API (subscription/local).",
+  "estimated_spend_usd": {
+    "openrouter": 9.328,
+    "firecrawl": 0.21,
+    "tavily_non_partner": 0.416
+  },
+  "partner_tracks_summary": {
+    "openrouter": {
+      "status": "CLAIMED_PER_OD1_HONEST_FRAMING",
+      "ok_calls": 71,
+      "ok_tokens": 1865609,
+      "shipped_changes_in_halo134": 0,
+      "shipped_note": "no shipped change (1 independent x5 confirmation ec9ca8c3, 1 stage -13.05% regression catch 25239056, 1 unshipped stage-level idea 8e480186 citing arxiv 1902.08318v7 \u2014 Mac stage T0 only, not claimed as x86 speedup; shipped 16-TU split 408d020d came from local_fleet codex:sol-max + agy:neon-high)",
+      "by_model_teachers": {
+        "anthropic/claude-sonnet-4.5": {
+          "ok_calls": 1,
+          "error_calls": 0,
+          "tokens": 7539,
+          "actions": [
+            "invent_hypothesis"
+          ]
+        },
+        "deepseek/deepseek-v4.1-flash@medium": {
+          "ok_calls": 4,
+          "error_calls": 0,
+          "tokens": 38109,
+          "actions": [
+            "invent_hypothesis",
+            "synthesize_patch"
+          ]
+        },
+        "google/gemini-4-hydrogen@high": {
+          "ok_calls": 38,
+          "error_calls": 0,
+          "tokens": 1231428,
+          "actions": [
+            "invent_hypothesis",
+            "repair_patch_1",
+            "synthesize_patch",
+            "synthesize_t0_bench"
+          ]
+        },
+        "google/gemini-4-hydrogen@xhigh": {
+          "ok_calls": 7,
+          "error_calls": 0,
+          "tokens": 301290,
+          "actions": [
+            "repair_patch_1",
+            "repair_patch_2",
+            "repair_patch_3",
+            "synthesize_patch"
+          ]
+        }
+      },
+      "by_model_judge_via_openrouter": {
+        "openai/gpt-4.1": {
+          "ok_calls": 1,
+          "error_calls": 0,
+          "tokens": 6064,
+          "actions": [
+            "judge_hypothesis_fallback"
+          ]
+        },
+        "openai/gpt-6.1-terra@high": {
+          "ok_calls": 7,
+          "error_calls": 0,
+          "tokens": 104902,
+          "actions": [
+            "judge_hypothesis_fallback"
+          ]
+        },
+        "openai/gpt-6.2-sol@high": {
+          "ok_calls": 13,
+          "error_calls": 0,
+          "tokens": 176277,
+          "actions": [
+            "judge_hypothesis_fallback"
+          ]
+        }
+      },
+      "measured_chains_count": 9,
+      "measured_chains": [
+        {
+          "experiment_id": "exp_p10k_h8_bias_rebuild_t0_kill",
+          "hypothesis_id": "hyp_gpu_mem_8k_bias_rebuild_and_bypass_45",
+          "tier": "T0",
+          "verdict": "T0_KILLED",
+          "patch_commit": "1cb33324",
+          "shipped_in_halo134": false,
+          "shipped_note": "no shipped change",
+          "openrouter_call_ids": [
+            45,
+            47
+          ],
+          "result_val": "fwd=1164.07MiB, bwd_peak=2444.44MiB, loss=0.00403888"
+        },
+        {
+          "experiment_id": "exp_t0_cpu16_cold_compile_6645a36d_kill",
+          "hypothesis_id": "hyp_cpu16_shared_cold_compile_109",
+          "tier": "T0",
+          "verdict": "T0_KILLED",
+          "patch_commit": "6645a36d13be",
+          "shipped_in_halo134": false,
+          "shipped_note": "no shipped change",
+          "openrouter_call_ids": [
+            109,
+            111
+          ],
+          "result_val": "compile=356.47ms (1.000x), tok=89.09ms (0.716x), tot=456.22ms (0.952x)"
+        },
+        {
+          "experiment_id": "exp_t0_cpu16_bfd_bal_c2e84d1f_null",
+          "hypothesis_id": "hyp_cpu16_shared_bfd_pack_126",
+          "tier": "T0",
+          "verdict": "T0_NEUTRAL_NO_GAIN",
+          "patch_commit": "c2e84d1fd5e8",
+          "shipped_in_halo134": false,
+          "shipped_note": "no shipped change",
+          "openrouter_call_ids": [
+            126,
+            128
+          ],
+          "result_val": "pack_bfd=10.334ms (0.9844x, 3/7 wins, neutral)"
+        },
+        {
+          "experiment_id": "exp_t0_cpu16_bpe_lut_123_606901b7",
+          "hypothesis_id": "hyp_cpu16_shared_bpe_tokenize_123",
+          "tier": "T0",
+          "verdict": "T0_KILLED",
+          "patch_commit": "606901b76e63d9a9141b14b1a340961ced0b3fc8",
+          "shipped_in_halo134": false,
+          "shipped_note": "no shipped change",
+          "openrouter_call_ids": [
+            123,
+            125
+          ],
+          "result_val": "o200k=67.99ms cl100k=58.05ms mistral=65.97ms"
+        },
+        {
+          "experiment_id": "exp_t0_cpu16_bpe_smallkey_112_5016030c",
+          "hypothesis_id": "hyp_cpu16_shared_bpe_tokenize_112",
+          "tier": "T0",
+          "verdict": "T0_WIN_PROVISIONAL",
+          "patch_commit": "5016030c48a40766650aa28484cdb3b93723fe51",
+          "shipped_in_halo134": false,
+          "shipped_note": "no shipped change",
+          "openrouter_call_ids": [
+            112,
+            114
+          ],
+          "result_val": "o200k=61.58ms cl100k=57.03ms mistral=56.58ms"
+        },
+        {
+          "experiment_id": "exp_t0_cpu16_smallkey_112_on_halo133_68d42c72",
+          "hypothesis_id": "hyp_cpu16_shared_bpe_tokenize_112",
+          "tier": "T0",
+          "verdict": "T0_WIN_PROVISIONAL",
+          "patch_commit": "68d42c7203258f026df2d7e364630de5fe69f322",
+          "shipped_in_halo134": false,
+          "shipped_note": "no shipped change",
+          "openrouter_call_ids": [
+            112,
+            114
+          ],
+          "result_val": "stacked mistral=32.60ms o200k=32.36ms"
+        },
+        {
+          "experiment_id": "exp_t0_cal_hyp_cpu_tok_batching_33",
+          "hypothesis_id": "hyp_cpu_tok_batching_and_arrow_33",
+          "tier": "T0",
+          "verdict": "T0_NEUTRAL_NO_GAIN",
+          "patch_commit": "cal_ephemeral_hyp33",
+          "shipped_in_halo134": false,
+          "shipped_note": "no shipped change",
+          "openrouter_call_ids": [
+            33,
+            35
+          ],
+          "result_val": "warm=59.47ms"
+        },
+        {
+          "experiment_id": "exp_t1_x86_hyp112_on_halo133_68d42c72",
+          "hypothesis_id": "hyp_cpu16_shared_bpe_tokenize_112",
+          "tier": "T1",
+          "verdict": "T1_NEUTRAL_WITHIN_NOISE",
+          "patch_commit": "68d42c7203258f026df2d7e364630de5fe69f322",
+          "shipped_in_halo134": false,
+          "shipped_note": "no shipped change",
+          "openrouter_call_ids": [
+            112,
+            114
+          ],
+          "result_val": "87260.0 rows/s"
+        },
+        {
+          "experiment_id": "exp_t0_mac_json_swar_239_8e480186",
+          "hypothesis_id": "hyp_cpu16_shared_json_load_239",
+          "tier": "T0",
+          "verdict": "T0_WIN_PROVISIONAL",
+          "patch_commit": "8e4801862983a3e6710846eb1470b5c6c308a81c",
+          "shipped_in_halo134": false,
+          "shipped_note": "no shipped change",
+          "openrouter_call_ids": [
+            239,
+            241
+          ],
+          "result_val": "nemotron=21.907ms (1.1068x, +9.65%, 8/9 wins, t=3.12), gemma4=45.813ms (1.0607x, +5.72%, 8/9 wins) \u2014 local stage T0 only, not x86 official"
+        }
+      ]
+    },
+    "firecrawl": {
+      "spec_g5_claim_test_verdict": "PASS",
+      "spec_g5_rule": "Listed if at least one hypothesis that reached a measured T0/T1 verdict cites a page Firecrawl fetched (provider_call_ids), or HALO-077 positioning cites F1.",
+      "ok_calls_total": 58,
+      "v2_ok_calls": 36,
+      "v2_error_calls": 0,
+      "historical_v1_410_errors": 20,
+      "alexandria_ok_calls": 16,
+      "alexandria_unavailable_calls": 20,
+      "ok_chars": 1061828,
+      "by_action": {
+        "scrape": {
+          "ok_calls": 8,
+          "error_calls": 0,
+          "chars": 432835
+        },
+        "scrape_error": {
+          "ok_calls": 0,
+          "error_calls": 20,
+          "chars": 0
+        },
+        "v2_scrape": {
+          "ok_calls": 16,
+          "error_calls": 0,
+          "chars": 557983
+        },
+        "v2_search": {
+          "ok_calls": 18,
+          "error_calls": 0,
+          "chars": 18475
+        }
+      },
+      "shipped_changes_in_halo134": 0,
+      "shipped_note": "no shipped change in HALO-134; seeded a stage-level idea, unshipped (W2 hyp_cpu16_shared_json_load_239 cited Firecrawl #235 /v2/search [web,alexandria] + #237 /v2/scrape arxiv.org/html/1902.08318v7 -> 8e480186 verified ASan/UBSan + bit-exact on local Mac stage T0; no x86 gain claimed without a v5e1 run); prior scrapes linked to measured T0/T1 kills/nulls.",
+      "qualifying_g5_chains_count": 7,
+      "w2_highlight_chain": [
+        {
+          "experiment_id": "exp_t0_mac_json_swar_239_8e480186",
+          "hypothesis_id": "hyp_cpu16_shared_json_load_239",
+          "tier": "T0",
+          "verdict": "T0_WIN_PROVISIONAL",
+          "patch_commit": "8e4801862983a3e6710846eb1470b5c6c308a81c",
+          "shipped_in_halo134": false,
+          "shipped_note": "no shipped change (measured T0/T1 kill, null, or unshipped local stage T0 win)",
+          "firecrawl_call_ids": [
+            235,
+            237,
+            238
+          ],
+          "firecrawl_sources": [
+            {
+              "action": "v2_search",
+              "target": "SIMD SWAR JSON string scanning escape parsing C99 fast vocabulary hash table construction",
+              "provider": "firecrawl"
+            },
+            {
+              "action": "v2_scrape",
+              "target": "https://arxiv.org/html/1902.08318v7",
+              "provider": "firecrawl"
+            },
+            {
+              "action": "v2_scrape",
+              "target": "https://github.com/JakeChampion/lang/issues/12105",
+              "provider": "firecrawl"
+            }
+          ],
+          "result_val": "nemotron=21.907ms (1.1068x, +9.65%, 8/9 wins, t=3.12), gemma4=45.813ms (1.0607x, +5.72%, 8/9 wins) \u2014 local stage T0 only, not x86 official"
+        }
+      ],
+      "qualifying_g5_chains": [
+        {
+          "experiment_id": "exp_t0_cpu16_cold_compile_6645a36d_kill",
+          "hypothesis_id": "hyp_cpu16_shared_cold_compile_109",
+          "tier": "T0",
+          "verdict": "T0_KILLED",
+          "patch_commit": "6645a36d13be",
+          "shipped_in_halo134": false,
+          "shipped_note": "no shipped change (measured T0/T1 kill, null, or unshipped local stage T0 win)",
+          "firecrawl_call_ids": [
+            107,
+            108
+          ],
+          "firecrawl_sources": [
+            {
+              "action": "v2_scrape",
+              "target": "https://github.com/apache/arrow-julia/issues/393",
+              "provider": "firecrawl"
+            },
+            {
+              "action": "v2_scrape",
+              "target": "https://droptops-halo-opt-mistral-writeup.static.hf.space",
+              "provider": "firecrawl"
+            }
+          ],
+          "result_val": "compile=356.47ms (1.000x), tok=89.09ms (0.716x), tot=456.22ms (0.952x)"
+        },
+        {
+          "experiment_id": "exp_t0_cpu16_bfd_bal_c2e84d1f_null",
+          "hypothesis_id": "hyp_cpu16_shared_bfd_pack_126",
+          "tier": "T0",
+          "verdict": "T0_NEUTRAL_NO_GAIN",
+          "patch_commit": "c2e84d1fd5e8",
+          "shipped_in_halo134": false,
+          "shipped_note": "no shipped change (measured T0/T1 kill, null, or unshipped local stage T0 win)",
+          "firecrawl_call_ids": [
+            120,
+            121
+          ],
+          "firecrawl_sources": [
+            {
+              "action": "v2_scrape",
+              "target": "https://arrow.apache.org/docs/12.0/python/generated/pyarrow.cpu_count.html",
+              "provider": "firecrawl"
+            },
+            {
+              "action": "v2_scrape",
+              "target": "https://droptops-halo-opt-mistral-writeup.static.hf.space",
+              "provider": "firecrawl"
+            }
+          ],
+          "result_val": "pack_bfd=10.334ms (0.9844x, 3/7 wins, neutral)"
+        },
+        {
+          "experiment_id": "exp_t0_cpu16_bpe_lut_123_606901b7",
+          "hypothesis_id": "hyp_cpu16_shared_bpe_tokenize_123",
+          "tier": "T0",
+          "verdict": "T0_KILLED",
+          "patch_commit": "606901b76e63d9a9141b14b1a340961ced0b3fc8",
+          "shipped_in_halo134": false,
+          "shipped_note": "no shipped change (measured T0/T1 kill, null, or unshipped local stage T0 win)",
+          "firecrawl_call_ids": [
+            117,
+            118
+          ],
+          "firecrawl_sources": [
+            {
+              "action": "v2_scrape",
+              "target": "https://arxiv.org/html/2507.11941v1",
+              "provider": "firecrawl"
+            },
+            {
+              "action": "v2_scrape",
+              "target": "https://github.com/andrey-savov/c-bpe",
+              "provider": "firecrawl"
+            }
+          ],
+          "result_val": "o200k=67.99ms cl100k=58.05ms mistral=65.97ms"
+        },
+        {
+          "experiment_id": "exp_t0_cpu16_bpe_smallkey_112_5016030c",
+          "hypothesis_id": "hyp_cpu16_shared_bpe_tokenize_112",
+          "tier": "T0",
+          "verdict": "T0_WIN_PROVISIONAL",
+          "patch_commit": "5016030c48a40766650aa28484cdb3b93723fe51",
+          "shipped_in_halo134": false,
+          "shipped_note": "no shipped change (measured T0/T1 kill, null, or unshipped local stage T0 win)",
+          "firecrawl_call_ids": [
+            104,
+            105
+          ],
+          "firecrawl_sources": [
+            {
+              "action": "v2_scrape",
+              "target": "https://arxiv.org/html/2507.11941v1",
+              "provider": "firecrawl"
+            },
+            {
+              "action": "v2_scrape",
+              "target": "https://github.com/andrey-savov/c-bpe",
+              "provider": "firecrawl"
+            }
+          ],
+          "result_val": "o200k=61.58ms cl100k=57.03ms mistral=56.58ms"
+        },
+        {
+          "experiment_id": "exp_t0_cpu16_smallkey_112_on_halo133_68d42c72",
+          "hypothesis_id": "hyp_cpu16_shared_bpe_tokenize_112",
+          "tier": "T0",
+          "verdict": "T0_WIN_PROVISIONAL",
+          "patch_commit": "68d42c7203258f026df2d7e364630de5fe69f322",
+          "shipped_in_halo134": false,
+          "shipped_note": "no shipped change (measured T0/T1 kill, null, or unshipped local stage T0 win)",
+          "firecrawl_call_ids": [
+            104,
+            105
+          ],
+          "firecrawl_sources": [
+            {
+              "action": "v2_scrape",
+              "target": "https://arxiv.org/html/2507.11941v1",
+              "provider": "firecrawl"
+            },
+            {
+              "action": "v2_scrape",
+              "target": "https://github.com/andrey-savov/c-bpe",
+              "provider": "firecrawl"
+            }
+          ],
+          "result_val": "stacked mistral=32.60ms o200k=32.36ms"
+        },
+        {
+          "experiment_id": "exp_t1_x86_hyp112_on_halo133_68d42c72",
+          "hypothesis_id": "hyp_cpu16_shared_bpe_tokenize_112",
+          "tier": "T1",
+          "verdict": "T1_NEUTRAL_WITHIN_NOISE",
+          "patch_commit": "68d42c7203258f026df2d7e364630de5fe69f322",
+          "shipped_in_halo134": false,
+          "shipped_note": "no shipped change (measured T0/T1 kill, null, or unshipped local stage T0 win)",
+          "firecrawl_call_ids": [
+            104,
+            105
+          ],
+          "firecrawl_sources": [
+            {
+              "action": "v2_scrape",
+              "target": "https://arxiv.org/html/2507.11941v1",
+              "provider": "firecrawl"
+            },
+            {
+              "action": "v2_scrape",
+              "target": "https://github.com/andrey-savov/c-bpe",
+              "provider": "firecrawl"
+            }
+          ],
+          "result_val": "87260.0 rows/s"
+        },
+        {
+          "experiment_id": "exp_t0_mac_json_swar_239_8e480186",
+          "hypothesis_id": "hyp_cpu16_shared_json_load_239",
+          "tier": "T0",
+          "verdict": "T0_WIN_PROVISIONAL",
+          "patch_commit": "8e4801862983a3e6710846eb1470b5c6c308a81c",
+          "shipped_in_halo134": false,
+          "shipped_note": "no shipped change (measured T0/T1 kill, null, or unshipped local stage T0 win)",
+          "firecrawl_call_ids": [
+            235,
+            237,
+            238
+          ],
+          "firecrawl_sources": [
+            {
+              "action": "v2_search",
+              "target": "SIMD SWAR JSON string scanning escape parsing C99 fast vocabulary hash table construction",
+              "provider": "firecrawl"
+            },
+            {
+              "action": "v2_scrape",
+              "target": "https://arxiv.org/html/1902.08318v7",
+              "provider": "firecrawl"
+            },
+            {
+              "action": "v2_scrape",
+              "target": "https://github.com/JakeChampion/lang/issues/12105",
+              "provider": "firecrawl"
+            }
+          ],
+          "result_val": "nemotron=21.907ms (1.1068x, +9.65%, 8/9 wins, t=3.12), gemma4=45.813ms (1.0607x, +5.72%, 8/9 wins) \u2014 local stage T0 only, not x86 official"
+        }
+      ]
+    }
+  },
+  "non_partner_tools_excluded": [
+    {
+      "provider": "local_fleet",
+      "normalized_label": "local_fleet",
+      "raw_partner_tracks_seen": [
+        "subscription_fleet"
+      ],
+      "ok_calls": 12,
+      "error_calls": 0,
+      "fallback_calls": 0,
+      "ok_volume": 4242514,
+      "exclusion_reason": "Local/internal inference or routing backend; not an official Halo competition partner track."
+    },
+    {
+      "provider": "local_splash",
+      "normalized_label": "local_splash",
+      "raw_partner_tracks_seen": [
+        "local_self_hosted"
+      ],
+      "ok_calls": 2,
+      "error_calls": 0,
+      "fallback_calls": 0,
+      "ok_volume": 46261,
+      "exclusion_reason": "Local/internal inference or routing backend; not an official Halo competition partner track."
+    },
+    {
+      "provider": "openai",
+      "normalized_label": "openai_direct",
+      "raw_partner_tracks_seen": [
+        "independent_judge"
+      ],
+      "ok_calls": 0,
+      "error_calls": 0,
+      "fallback_calls": 21,
+      "ok_volume": 0,
+      "exclusion_reason": "Direct OpenAI judge lane is not in Halo's partner best-use list (0 OK direct calls; routed via OpenRouter)."
+    },
+    {
+      "provider": "tavily",
+      "normalized_label": "tavily_search",
+      "raw_partner_tracks_seen": [
+        "tavily_search"
+      ],
+      "ok_calls": 52,
+      "error_calls": 0,
+      "fallback_calls": 0,
+      "ok_volume": 462667,
+      "exclusion_reason": "Web search tool; NOT Nebius Token Factory (Halo README restricts `nebius` to Nebius Token Factory)."
+    }
+  ]
+}

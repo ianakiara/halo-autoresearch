@@ -1,0 +1,7 @@
+memory.db
+memory.db-shm
+memory.db-wal
+pods.local.yaml
+.locks/
+__pycache__/
+*.pyc
